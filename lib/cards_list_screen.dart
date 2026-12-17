@@ -14,7 +14,6 @@ class CardsListScreen extends StatefulWidget {
 }
 
 class _CardsListScreenState extends State<CardsListScreen> {
-  // ignore: unused_element
   Future<void> _askDelete(BizCard card) async {
     final yes = await showDialog<bool>(
       context: context,
@@ -35,6 +34,11 @@ class _CardsListScreenState extends State<CardsListScreen> {
     );
     if (yes != true) return;
     // TODO 12: למחוק את המסמך, לבדוק mounted ולהציג 'נמחק'
+    await CardsDb.cards.doc(card.id).delete();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('נמחק')),
+    );
   }
 
   @override
@@ -92,6 +96,7 @@ class _CardsListScreenState extends State<CardsListScreen> {
                         ),
                       ),
                       // TODO 11: onLongPress שקורא ל-_askDelete(card)
+                      onLongPress: () => _askDelete(card),
                     );
                   },
                 ),
