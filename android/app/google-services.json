@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "88911494220",
+    "project_id": "notes-app-tirgul",
+    "storage_bucket": "notes-app-tirgul.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:88911494220:android:1f957ec1efa7689ccfc8e9",
+        "android_client_info": {
+          "package_name": "com.example.bizcard_cloud"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkoTRO5sGnjG-GGy5vzD4p4Jzq_fuhUuk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
