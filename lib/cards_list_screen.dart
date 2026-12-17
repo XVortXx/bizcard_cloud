@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import 'biz_card.dart';
-// ignore: unused_import
 import 'card_screen.dart';
 import 'cards_db.dart';
 
@@ -85,9 +84,13 @@ class _CardsListScreenState extends State<CardsListScreen> {
                       title: Text(card.name),
                       subtitle: Text(card.job),
                       trailing: const Icon(Icons.chevron_left),
-                      onTap: () {
-                        // TODO 7: לנווט ל-CardScreen(card: card)
-                      },
+                      // TODO 7: לנווט ל-CardScreen(card: card)
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => CardScreen(card: card),
+                        ),
+                      ),
                       // TODO 11: onLongPress שקורא ל-_askDelete(card)
                     );
                   },
