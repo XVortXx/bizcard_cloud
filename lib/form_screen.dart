@@ -2,10 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import 'biz_card.dart';
-// ignore: unused_import
 import 'card_screen.dart';
 import 'cards_list_screen.dart';
-// ignore: unused_import
 import 'cards_db.dart';
 
 /// טופס יצירה / עריכה של כרטיס ביקור.
@@ -46,7 +44,6 @@ class _FormScreenState extends State<FormScreen> {
     super.dispose();
   }
 
-  // ignore: unused_element
   void _clearForm() {
     _formKey.currentState?.reset();
     _name.clear();
@@ -74,14 +71,22 @@ class _FormScreenState extends State<FormScreen> {
     setState(() => _saving = true);
     try {
       if (!_isEdit) {
-        // ignore: unused_local_variable
         final data = {
           ...card.toMap(),
           'createdAt': FieldValue.serverTimestamp(),
         };
         // TODO 1: await CardsDb.cards.add(data) ולשמור במשתנה doc
+        final doc = await CardsDb.cards.add(data);
         // TODO 2: final saved = card.withId(doc.id);
+        final saved = card.withId(doc.id);
         // TODO 3: mounted, הודעה 'נשמר בענן', _clearForm(), מעבר ל-CardScreen(card: saved)
+        if (!mounted) return;
+        _showMsg('נשמר בענן');
+        _clearForm();
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => CardScreen(card: saved)),
+        );
       } else {
         // TODO 10: update למסמך הקיים, mounted, הודעה 'הכרטיס עודכן', Navigator.pop
       }
