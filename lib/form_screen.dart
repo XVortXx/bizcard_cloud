@@ -32,6 +32,11 @@ class _FormScreenState extends State<FormScreen> {
     super.initState();
     if (_isEdit) {
       // TODO 9: למלא את ארבעת ה-controllers מ-widget.editing!
+      final c = widget.editing!;
+      _name.text = c.name;
+      _job.text = c.job;
+      _phone.text = c.phone;
+      _site.text = c.site;
     }
   }
 
@@ -89,6 +94,11 @@ class _FormScreenState extends State<FormScreen> {
         );
       } else {
         // TODO 10: update למסמך הקיים, mounted, הודעה 'הכרטיס עודכן', Navigator.pop
+        // update (ולא set) - כדי לשמור על createdAt והכרטיס לא ייעלם מהרשימה
+        await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
+        if (!mounted) return;
+        _showMsg('הכרטיס עודכן');
+        Navigator.pop(context);
       }
     } catch (e) {
       if (mounted) _showMsg('שגיאה: $e');

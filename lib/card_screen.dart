@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'biz_card.dart';
-// ignore: unused_import
 import 'form_screen.dart';
 
 /// מסך הצגת כרטיס ביקור אחד.
@@ -20,9 +19,11 @@ class CardScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.edit),
             tooltip: 'עריכה',
-            onPressed: () {
-              // TODO 8: לנווט ל-FormScreen(editing: card) עם Navigator.pushReplacement
-            },
+            // TODO 8: לנווט ל-FormScreen(editing: card) עם Navigator.pushReplacement
+            onPressed: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => FormScreen(editing: card)),
+            ),
           ),
         ],
       ),
