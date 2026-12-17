@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'biz_card.dart';
 // ignore: unused_import
 import 'card_screen.dart';
-// ignore: unused_import
 import 'cards_db.dart';
 
 /// רשימת כל הכרטיסים בענן, מתעדכנת בזמן אמת.
@@ -45,7 +44,7 @@ class _CardsListScreenState extends State<CardsListScreen> {
       appBar: AppBar(title: const Text('הכרטיסים שלי')),
       body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
         // TODO 4: CardsDb.cards.orderBy('createdAt', descending: true).snapshots()
-        stream: null,
+        stream: CardsDb.cards.orderBy('createdAt', descending: true).snapshots(),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(child: Text('שגיאה: ${snapshot.error}'));
@@ -55,10 +54,12 @@ class _CardsListScreenState extends State<CardsListScreen> {
           }
 
           // TODO 5: להמיר כל מסמך ב-snapshot.data!.docs ל-BizCard.fromDoc(doc)
-          final cards = <BizCard>[];
+          final cards = snapshot.data!.docs
+              .map((doc) => BizCard.fromDoc(doc))
+              .toList();
 
           // TODO 6: להציג את מספר הכרטיסים
-          const countText = '';
+          final countText = '${cards.length} כרטיסים בענן';
 
           return Column(
             children: [
