@@ -37,7 +37,19 @@ class _CardsListScreenState extends State<CardsListScreen> {
     await CardsDb.cards.doc(card.id).delete();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('נמחק')),
+      SnackBar(
+        content: const Text('נמחק'),
+        // בונוס: ביטול המחיקה - מחזיר את הכרטיס עם אותו מזהה
+        action: SnackBarAction(
+          label: 'ביטול',
+          onPressed: () {
+            CardsDb.cards.doc(card.id).set({
+              ...card.toMap(),
+              'createdAt': card.createdAt ?? FieldValue.serverTimestamp(),
+            });
+          },
+        ),
+      ),
     );
   }
 
@@ -63,6 +75,13 @@ class _CardsListScreenState extends State<CardsListScreen> {
 
           // TODO 6: להציג את מספר הכרטיסים
           final countText = '${cards.length} כרטיסים בענן';
+
+          // בונוס: מצב ריק
+          if (cards.isEmpty) {
+            return const Center(
+              child: Text('אין עדיין כרטיסים. צרו את הראשון!'),
+            );
+          }
 
           return Column(
             children: [
